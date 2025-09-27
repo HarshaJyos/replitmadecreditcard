@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
-import { authService } from '../services/authService';
+import { firebaseAuthService } from '../services/firebaseAuthService';
 
 interface RegisterScreenProps {
   navigation: any;
@@ -32,7 +32,7 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
 
     setLoading(true);
     try {
-      const result = await authService.register(username.trim(), password);
+      const result = await firebaseAuthService.signUpWithEmail(username.trim(), password);
       
       if (result.success) {
         Alert.alert(
@@ -55,6 +55,37 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
       }
     } catch (error) {
       Alert.alert('Error', 'Registration failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignUp = async () => {
+    setLoading(true);
+    try {
+      const result = await firebaseAuthService.signInWithGoogle();
+      
+      if (result.success) {
+        Alert.alert(
+          'Success!', 
+          'Account created successfully with Google. Welcome to Smart Credit Cards!',
+          [
+            {
+              text: 'Get Started',
+              onPress: () => {
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'ProfileSetup' }],
+                });
+              }
+            }
+          ]
+        );
+      } else {
+        Alert.alert('Google Sign-Up Failed', result.error || 'Could not create account with Google');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Google sign-up failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -124,6 +155,18 @@ const RegisterScreen: React.FC<RegisterScreenProps> = ({ navigation }) => {
                 Create Account
               </Button>
 
+              <Button
+                mode="contained"
+                onPress={handleGoogleSignUp}
+                loading={loading}
+                disabled={loading}
+                style={styles.googleButton}
+                labelStyle={styles.buttonLabel}
+                icon="google"
+              >
+                Sign up with Google
+              </Button>
+
               <View style={styles.loginContainer}>
                 <Text variant="bodyMedium" style={styles.loginText}>
                   Already have an account?
@@ -186,6 +229,11 @@ const styles = StyleSheet.create({
   registerButton: {
     backgroundColor: '#4A90E2',
     marginTop: 8,
+    paddingVertical: 4,
+  },
+  googleButton: {
+    backgroundColor: '#db4437',
+    marginTop: 12,
     paddingVertical: 4,
   },
   buttonLabel: {

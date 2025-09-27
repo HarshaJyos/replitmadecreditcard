@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
 import { LinearGradient } from 'expo-linear-gradient';
-import { authService } from '../services/authService';
+import { firebaseAuthService } from '../services/firebaseAuthService';
 
 interface LoginScreenProps {
   navigation: any;
@@ -21,7 +21,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
 
     setLoading(true);
     try {
-      const result = await authService.login(username.trim(), password);
+      const result = await firebaseAuthService.signInWithEmail(username.trim(), password);
       
       if (result.success) {
         // Navigate to main app
@@ -34,6 +34,27 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
       }
     } catch (error) {
       Alert.alert('Error', 'Login failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    try {
+      const result = await firebaseAuthService.signInWithGoogle();
+      
+      if (result.success) {
+        // Navigate to main app
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'ProfileSetup' }],
+        });
+      } else {
+        Alert.alert('Google Sign-In Failed', result.error || 'Could not sign in with Google');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Google sign-in failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -91,6 +112,18 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ navigation }) => {
                 labelStyle={styles.buttonLabel}
               >
                 Sign In
+              </Button>
+
+              <Button
+                mode="contained"
+                onPress={handleGoogleSignIn}
+                loading={loading}
+                disabled={loading}
+                style={styles.googleButton}
+                labelStyle={styles.buttonLabel}
+                icon="google"
+              >
+                Sign in with Google
               </Button>
 
               <View style={styles.registerContainer}>
@@ -155,6 +188,11 @@ const styles = StyleSheet.create({
   loginButton: {
     backgroundColor: '#4A90E2',
     marginTop: 8,
+    paddingVertical: 4,
+  },
+  googleButton: {
+    backgroundColor: '#db4437',
+    marginTop: 12,
     paddingVertical: 4,
   },
   buttonLabel: {

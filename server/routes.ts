@@ -5,6 +5,7 @@ import { insertUserProfileSchema, insertRecommendationSchema, insertApplicationS
 import { z } from "zod";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { seedCreditCards, getDemoCards } from "./seedData.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || (() => {
   if (process.env.NODE_ENV === 'production') {
@@ -404,27 +405,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Demo/Test Routes
   app.get("/api/demo/cards", async (req, res) => {
     try {
-      // Mock data for testing without user profile
-      const mockProfile = {
-        annualIncome: 75000,
-        creditScore: 'good',
-        monthlySpending: 2500,
-        primarySpendingCategory: 'travel'
-      };
-      
-      const creditCards = await storage.getAllCreditCards();
-      const recommendations = calculateCreditCardRecommendations(mockProfile, creditCards);
-      
-      // Parse JSON fields
-      const parsedRecommendations = recommendations.map(card => ({
-        ...card,
-        benefits: card.benefits ? JSON.parse(card.benefits) : [],
-        features: card.features ? JSON.parse(card.features) : []
-      }));
-      
-      res.json(parsedRecommendations);
+      // Return seeded credit cards with demo data
+      const demoCards = getDemoCards();
+      res.json(demoCards);
     } catch (error) {
-      console.error("Error fetching demo recommendations:", error);
+      console.error("Error fetching demo cards:", error);
       res.status(500).json({ message: "Internal server error" });
     }
   });

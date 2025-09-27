@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { Text, Card, Button, TextInput, SegmentedButtons } from 'react-native-paper';
 import Icon from '@expo/vector-icons/MaterialIcons';
-import { authService } from '../services/authService';
+import { firebaseAuthService } from '../services/firebaseAuthService';
 import { apiService } from '../services/api';
 
 interface ProfileSetupScreenProps {
@@ -37,7 +37,7 @@ const ProfileSetupScreen: React.FC<ProfileSetupScreenProps> = ({ navigation }) =
       return;
     }
 
-    const currentUser = authService.getCurrentUser();
+    const currentUser = firebaseAuthService.getCurrentUser();
     if (!currentUser) {
       Alert.alert('Error', 'Please log in first');
       navigation.navigate('Login');
@@ -47,7 +47,7 @@ const ProfileSetupScreen: React.FC<ProfileSetupScreenProps> = ({ navigation }) =
     setLoading(true);
     try {
       const profileData = {
-        userId: currentUser.id,
+        userId: currentUser.uid,
         annualIncome: parseInt(income),
         creditScore,
         primarySpendingCategory: spendingCategory,
@@ -62,7 +62,7 @@ const ProfileSetupScreen: React.FC<ProfileSetupScreenProps> = ({ navigation }) =
       }
       
       // Generate recommendations after creating profile
-      const recommendationsResult = await apiService.generateRecommendations(currentUser.id);
+      const recommendationsResult = await apiService.generateRecommendations(currentUser.uid);
       
       if (recommendationsResult.error) {
         Alert.alert('Warning', 'Profile saved but could not generate recommendations. You can try again from the recommendations screen.');

@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { authService } from './src/services/authService';
+import { firebaseAuthService } from './src/services/firebaseAuthService';
 
 // Import screens
 import LoadingScreen from './src/screens/LoadingScreen';
@@ -19,7 +19,7 @@ const Stack = createStackNavigator();
 
 export default function App() {
   useEffect(() => {
-    authService.initialize();
+    firebaseAuthService.initialize();
   }, []);
 
   return (

@@ -1,0 +1,187 @@
+google-service.json
+{
+  "project_info": {
+    "project_number": "599757311255",
+    "project_id": "syamapp-955e0",
+    "storage_bucket": "syamapp-955e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599757311255:android:7cb3f62dac41883ddf7b52",
+        "android_client_info": {
+          "package_name": "com.syam.creditcard"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "599757311255-pkb8d7tlujkedhh9jsif3d0a7c0n7a6h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.syam.creditcard",
+            "certificate_hash": "0000000000000000000000000000000000000000"
+          }
+        },
+        {
+          "client_id": "599757311255-qi2vrb3omuo7h1627ro0u525dtloc6bg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.syam.creditcard",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "599757311255-uct94hit35oh1qdeua3q6eblecodeog5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBvVyEfKX7m3iecxYoTZT-11G8UFp0LT0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "599757311255-uct94hit35oh1qdeua3q6eblecodeog5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "599757311255-vm4obp10agjef6u8m7vsi9gfe3qkfev5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.syam.creditcard"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
+
+
+
+googleservice-info.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>599757311255-vm4obp10agjef6u8m7vsi9gfe3qkfev5.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.599757311255-vm4obp10agjef6u8m7vsi9gfe3qkfev5</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>599757311255-pkb8d7tlujkedhh9jsif3d0a7c0n7a6h.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCtCPfC2bnLU0lORzI2DAWsU2GYbBy9Cdw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>599757311255</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.syam.creditcard</string>
+	<key>PROJECT_ID</key>
+	<string>syamapp-955e0</string>
+	<key>STORAGE_BUCKET</key>
+	<string>syamapp-955e0.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:599757311255:ios:39fc72fceb9041cedf7b52</string>
+</dict>
+</plist>
+
+Project name
+syamapp
+Project ID 
+syamapp-955e0
+Project number 
+599757311255
+Web API Key 
+AIzaSyDBvVyEfKX7m3iecxYoTZT-11G8UFp0LT0
+Environment
+This setting customizes your project for different stages of the app lifecycle
+Environment type
+Unspecified
+Public settings
+These settings control instances of your project shown to the public
+Public-facing name 
+project-599757311255
+Support email 
+jssr769@gmail.com
+Your apps
+Android apps
+syamcreditcard
+com.syam.creditcard
+Apple apps
+syamcreditcardios
+com.syam.creditcard
+Web apps
+syamcreditcard
+Web App
+SDK setup and configuration
+Need to reconfigure the Firebase SDKs for your app? Revisit the SDK setup instructions or just download the configuration file containing keys and identifiers for your app.
+App ID 
+1:599757311255:ios:39fc72fceb9041cedf7b52
+Encoded App ID 
+app-1-599757311255-ios-39fc72fceb9041cedf7b52
+App nickname
+syamcreditcardios
+Bundle ID
+com.syam.creditcard
+App Store ID
+
+Add an App Store ID
+Team ID
+
+Add a Team ID
+
+
+App nickname
+syamcreditcard
+App ID 
+1:599757311255:web:611944a900e2351bdf7b52
+SDK setup and configuration
+
+npm
+
+CDN
+
+Config
+If you're already using npm and a module bundler such as webpack or Rollup, you can run the following command to install the latest SDK (Learn more):
+
+npm install firebase
+Then, initialize Firebase and begin using the SDKs for the products you'd like to use.
+
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBPPAE4Zl0maUSzkcRpuTfgBrgll5CvzLU",
+  authDomain: "syamapp-955e0.firebaseapp.com",
+  projectId: "syamapp-955e0",
+  storageBucket: "syamapp-955e0.firebasestorage.app",
+  messagingSenderId: "599757311255",
+  appId: "1:599757311255:web:611944a900e2351bdf7b52",
+  measurementId: "G-8V6WTSQGMT"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { Text, Card, Button, ActivityIndicator, Chip } from 'react-native-paper';
 import Icon from '@expo/vector-icons/MaterialIcons';
-import { authService } from '../services/authService';
+import { firebaseAuthService } from '../services/firebaseAuthService';
 import { apiService } from '../services/api';
 
 interface RecommendationsScreenProps {
@@ -36,7 +36,7 @@ const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({ navigatio
 
   const fetchRecommendations = async () => {
     try {
-      const currentUser = authService.getCurrentUser();
+      const currentUser = firebaseAuthService.getCurrentUser();
       if (!currentUser) {
         Alert.alert('Error', 'Please log in to view recommendations', [
           { text: 'Login', onPress: () => navigation.navigate('Login') }
@@ -46,11 +46,11 @@ const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({ navigatio
       }
 
       // Try to get existing recommendations first
-      let result = await apiService.getRecommendations(currentUser.id);
+      let result = await apiService.getRecommendations(currentUser.uid);
       
       // If no existing recommendations, generate new ones
       if (!result.data || result.data.length === 0) {
-        result = await apiService.generateRecommendations(currentUser.id);
+        result = await apiService.generateRecommendations(currentUser.uid);
       }
       
       if (result.error) {
