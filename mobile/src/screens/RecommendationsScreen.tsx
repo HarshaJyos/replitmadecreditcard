@@ -3,6 +3,8 @@ import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { Text, Card, Button, ActivityIndicator, Chip } from 'react-native-paper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@expo/vector-icons/MaterialIcons';
+import { authService } from '../services/authService';
+import { apiService } from '../services/api';
 
 interface RecommendationsScreenProps {
   navigation: any;
@@ -35,50 +37,43 @@ const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({ navigatio
 
   const fetchRecommendations = async () => {
     try {
-      // Simulate API call - replace with actual backend call
-      setTimeout(() => {
-        const mockCards: CreditCard[] = [
-          {
-            id: '1',
-            name: 'Chase Sapphire Preferred',
-            issuer: 'Chase',
-            annualFee: 95,
-            rewardRate: '2x on travel & dining',
-            signupBonus: '60,000 points',
-            category: 'travel',
-            creditScoreRequired: 'good',
-            benefits: ['Travel insurance', 'No foreign transaction fees', 'Transfer partners'],
-            matchScore: 95,
-          },
-          {
-            id: '2',
-            name: 'Citi Double Cash',
-            issuer: 'Citi',
-            annualFee: 0,
-            rewardRate: '2% cash back',
-            signupBonus: 'None',
-            category: 'cash-back',
-            creditScoreRequired: 'good',
-            benefits: ['No annual fee', 'Simple rewards', 'Balance transfer offers'],
-            matchScore: 88,
-          },
-          {
-            id: '3',
-            name: 'American Express Gold',
-            issuer: 'American Express',
-            annualFee: 250,
-            rewardRate: '4x on dining & groceries',
-            signupBonus: '75,000 points',
-            category: 'dining',
-            creditScoreRequired: 'excellent',
-            benefits: ['Dining credits', 'Uber credits', 'Airport lounges'],
-            matchScore: 92,
-          },
-        ];
-        setCards(mockCards);
+      const currentUser = authService.getCurrentUser();
+      if (!currentUser) {
+        Alert.alert('Error', 'Please log in to view recommendations', [
+          { text: 'Login', onPress: () => navigation.navigate('Login') }
+        ]);
         setLoading(false);
-      }, 1500);
+        return;
+      }
+
+      // Try to get existing recommendations first
+      let result = await apiService.getRecommendations(currentUser.id);
+      
+      // If no existing recommendations, generate new ones
+      if (!result.data || result.data.length === 0) {
+        result = await apiService.generateRecommendations(currentUser.id);
+      }
+      
+      if (result.error) {
+        // Fall back to demo cards if user doesn't have profile yet
+        const demoResult = await apiService.getDemoCards();
+        if (demoResult.data) {
+          setCards(demoResult.data.slice(0, 3)); // Show top 3 demo cards
+        } else {
+          Alert.alert('Error', 'Failed to fetch recommendations. Please ensure you have set up your profile.');
+        }
+      } else if (result.data) {
+        // Transform recommendation data to card format
+        const recommendationCards = result.data.map((rec: any) => ({
+          ...rec.creditCard,
+          matchScore: rec.matchScore,
+        }));
+        setCards(recommendationCards);
+      }
+      
+      setLoading(false);
     } catch (error) {
+      console.error('Error fetching recommendations:', error);
       Alert.alert('Error', 'Failed to fetch recommendations');
       setLoading(false);
     }

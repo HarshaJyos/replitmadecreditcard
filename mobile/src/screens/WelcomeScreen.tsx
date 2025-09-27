@@ -68,7 +68,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
           <View style={styles.buttonContainer}>
             <Button
               mode="contained"
-              onPress={() => navigation.navigate('ProfileSetup')}
+              onPress={() => navigation.navigate('Login')}
               style={styles.getStartedButton}
               labelStyle={styles.buttonLabel}
             >
@@ -76,11 +76,11 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ navigation }) => {
             </Button>
             <Button
               mode="outlined"
-              onPress={() => navigation.navigate('Recommendations')}
+              onPress={() => navigation.navigate('Login')}
               style={styles.skipButton}
               labelStyle={styles.skipButtonLabel}
             >
-              Skip to Recommendations
+              Sign In
             </Button>
           </View>
         </ScrollView>

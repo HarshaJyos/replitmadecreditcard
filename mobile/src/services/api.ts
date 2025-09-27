@@ -1,4 +1,22 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+import { Platform } from 'react-native';
+
+// Platform-aware API URL configuration
+const getApiBaseUrl = () => {
+  if (__DEV__) {
+    // Development URLs
+    if (Platform.OS === 'web') {
+      return 'http://localhost:5000/api';
+    } else if (Platform.OS === 'android') {
+      return 'http://10.0.2.2:5000/api'; // Android emulator
+    } else if (Platform.OS === 'ios') {
+      return 'http://localhost:5000/api'; // iOS simulator
+    }
+    return 'http://10.0.2.2:5000/api'; // Fallback for development
+  }
+  return process.env.EXPO_PUBLIC_API_URL || 'https://your-production-url.com/api';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 export interface ApiResponse<T = any> {
   data?: T;
