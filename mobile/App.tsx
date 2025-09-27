@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { StatusBar } from 'expo-status-bar';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { authService } from './src/services/authService';
 
 // Import screens
+import LoadingScreen from './src/screens/LoadingScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import RegisterScreen from './src/screens/RegisterScreen';
@@ -27,7 +27,7 @@ export default function App() {
       <PaperProvider>
         <NavigationContainer>
           <Stack.Navigator 
-            initialRouteName="Welcome"
+            initialRouteName="Loading"
             screenOptions={{
               headerStyle: {
                 backgroundColor: '#4A90E2',
@@ -38,6 +38,11 @@ export default function App() {
               },
             }}
           >
+            <Stack.Screen 
+              name="Loading" 
+              component={LoadingScreen}
+              options={{ headerShown: false }}
+            />
             <Stack.Screen 
               name="Welcome" 
               component={WelcomeScreen}
@@ -74,7 +79,6 @@ export default function App() {
               options={{ title: 'Compare Cards' }}
             />
           </Stack.Navigator>
-          <StatusBar style="auto" />
         </NavigationContainer>
       </PaperProvider>
     </SafeAreaProvider>

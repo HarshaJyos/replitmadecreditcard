@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, ScrollView, Alert } from 'react-native';
 import { Text, Card, Button, ActivityIndicator, Chip } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@expo/vector-icons/MaterialIcons';
 import { authService } from '../services/authService';
 import { apiService } from '../services/api';
@@ -105,7 +104,7 @@ const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({ navigatio
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text variant="headlineMedium" style={styles.title}>
@@ -213,7 +212,7 @@ const RecommendationsScreen: React.FC<RecommendationsScreenProps> = ({ navigatio
           </Button>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

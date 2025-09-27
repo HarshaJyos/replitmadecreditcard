@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView, Dimensions } from 'react-native';
 import { Text, Card, Button, DataTable, Divider } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@expo/vector-icons/MaterialIcons';
 
 interface ComparisonScreenProps {
@@ -73,7 +72,7 @@ const ComparisonScreen: React.FC<ComparisonScreenProps> = ({ navigation, route }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text variant="headlineMedium" style={styles.title}>
@@ -203,7 +202,7 @@ const ComparisonScreen: React.FC<ComparisonScreenProps> = ({ navigation, route }
           </Button>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

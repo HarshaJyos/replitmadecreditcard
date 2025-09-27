@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView } from 'react-native';
 import { Text, Card, Button, Divider, Chip } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '@expo/vector-icons/MaterialIcons';
 
 interface CardDetailsScreenProps {
@@ -28,7 +27,7 @@ const CardDetailsScreen: React.FC<CardDetailsScreenProps> = ({ navigation, route
   ];
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.mainCard}>
           <Card.Content>
@@ -197,7 +196,7 @@ const CardDetailsScreen: React.FC<CardDetailsScreenProps> = ({ navigation, route
           </Button>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
