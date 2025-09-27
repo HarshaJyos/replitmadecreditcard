@@ -1,0 +1,192 @@
+import React, { useState } from 'react';
+import { View, StyleSheet, ScrollView } from 'react-native';
+import { Text, Card, Button, TextInput, SegmentedButtons } from 'react-native-paper';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Icon from '@expo/vector-icons/MaterialIcons';
+
+interface ProfileSetupScreenProps {
+  navigation: any;
+}
+
+const ProfileSetupScreen: React.FC<ProfileSetupScreenProps> = ({ navigation }) => {
+  const [income, setIncome] = useState('');
+  const [creditScore, setCreditScore] = useState('good');
+  const [spendingCategory, setSpendingCategory] = useState('general');
+  const [monthlySpending, setMonthlySpending] = useState('');
+
+  const creditScoreOptions = [
+    { value: 'excellent', label: 'Excellent (750+)' },
+    { value: 'good', label: 'Good (670-749)' },
+    { value: 'fair', label: 'Fair (580-669)' },
+    { value: 'poor', label: 'Poor (<580)' },
+  ];
+
+  const spendingOptions = [
+    { value: 'travel', label: 'Travel' },
+    { value: 'dining', label: 'Dining' },
+    { value: 'gas', label: 'Gas' },
+    { value: 'groceries', label: 'Groceries' },
+    { value: 'general', label: 'General' },
+  ];
+
+  const handleContinue = () => {
+    // Store user profile data (you can use context, redux, or send to backend)
+    const profileData = {
+      income: parseInt(income),
+      creditScore,
+      spendingCategory,
+      monthlySpending: parseInt(monthlySpending),
+    };
+    
+    console.log('Profile data:', profileData);
+    navigation.navigate('Recommendations', { profile: profileData });
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Icon name="person" size={60} color="#4A90E2" />
+          <Text variant="headlineMedium" style={styles.title}>
+            Tell us about yourself
+          </Text>
+          <Text variant="bodyLarge" style={styles.subtitle}>
+            This helps us find the best credit cards for you
+          </Text>
+        </View>
+
+        <View style={styles.form}>
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleMedium" style={styles.sectionTitle}>
+                Annual Income
+              </Text>
+              <TextInput
+                mode="outlined"
+                placeholder="e.g., 75000"
+                value={income}
+                onChangeText={setIncome}
+                keyboardType="numeric"
+                left={<TextInput.Icon icon="currency-usd" />}
+                style={styles.input}
+              />
+            </Card.Content>
+          </Card>
+
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleMedium" style={styles.sectionTitle}>
+                Credit Score Range
+              </Text>
+              <View style={styles.segmentedContainer}>
+                <SegmentedButtons
+                  value={creditScore}
+                  onValueChange={setCreditScore}
+                  buttons={creditScoreOptions}
+                />
+              </View>
+            </Card.Content>
+          </Card>
+
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleMedium" style={styles.sectionTitle}>
+                Primary Spending Category
+              </Text>
+              <View style={styles.segmentedContainer}>
+                <SegmentedButtons
+                  value={spendingCategory}
+                  onValueChange={setSpendingCategory}
+                  buttons={spendingOptions}
+                />
+              </View>
+            </Card.Content>
+          </Card>
+
+          <Card style={styles.card}>
+            <Card.Content>
+              <Text variant="titleMedium" style={styles.sectionTitle}>
+                Monthly Credit Card Spending
+              </Text>
+              <TextInput
+                mode="outlined"
+                placeholder="e.g., 2500"
+                value={monthlySpending}
+                onChangeText={setMonthlySpending}
+                keyboardType="numeric"
+                left={<TextInput.Icon icon="currency-usd" />}
+                style={styles.input}
+              />
+            </Card.Content>
+          </Card>
+        </View>
+
+        <Button
+          mode="contained"
+          onPress={handleContinue}
+          style={styles.continueButton}
+          labelStyle={styles.buttonLabel}
+          disabled={!income || !monthlySpending}
+        >
+          Get My Recommendations
+        </Button>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  content: {
+    flexGrow: 1,
+    padding: 20,
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 30,
+  },
+  title: {
+    color: '#333',
+    fontWeight: 'bold',
+    marginTop: 16,
+    textAlign: 'center',
+  },
+  subtitle: {
+    color: '#666',
+    marginTop: 8,
+    textAlign: 'center',
+  },
+  form: {
+    marginBottom: 30,
+  },
+  card: {
+    marginBottom: 16,
+    elevation: 2,
+  },
+  sectionTitle: {
+    color: '#333',
+    fontWeight: 'bold',
+    marginBottom: 16,
+  },
+  input: {
+    backgroundColor: '#fff',
+  },
+  segmentedContainer: {
+    marginTop: 8,
+  },
+  continueButton: {
+    backgroundColor: '#4A90E2',
+    paddingVertical: 8,
+    marginTop: 20,
+  },
+  buttonLabel: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+});
+
+export default ProfileSetupScreen;
